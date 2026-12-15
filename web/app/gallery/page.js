@@ -9,7 +9,7 @@ export default function GalleryPage() {
             </h1>
 
             <p className={styles.pageDescription}>
-                View the layout of the museum using this map and verify alibis from characters.
+                Explore the museum's galleries, trace the movements of those inside, and uncover inconsistencies in their alibis.
             </p>
 
             <div className={styles.galleryCard}>
