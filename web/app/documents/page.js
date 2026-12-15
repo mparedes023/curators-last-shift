@@ -24,7 +24,7 @@ export default function Documents(){
     return (
         <div className={styles.caseDocumentsContainer}>
             <div className={styles.leftArrow} onClick={previousDocument}> ← </div>
-            <div className={styles.reportContainer}>
+                <div className={`${styles.reportContainer} ${currentDocument === 0 ? styles.firstDocument : ''}`}>
                 <img src={documents[currentDocument]} alt="Case document" />
             </div>   
             <div className={styles.rightArrow} onClick={nextDocument}> → </div>        
