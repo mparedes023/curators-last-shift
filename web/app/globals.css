@@ -519,6 +519,16 @@ a {
     max-width: 850px;
 }
 
+.home-about-link {
+    color: #e6d6b8;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.home-about-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
 
 /* fonts */
 @font-face {
