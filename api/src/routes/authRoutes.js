@@ -1,6 +1,6 @@
 import express from "express";
-import { register, login, logout, currentUser } from "../controllers/authController.js";
-import { loginLimiter } from "../middleware/rateLimit.js";
+import { register, login, logout, currentUser, resetPassword } from "../controllers/authController.js";
+import { loginLimiter, passwordResetLimiter } from "../middleware/rateLimit.js";
 
 const router = express.Router();
 
@@ -9,5 +9,7 @@ router.post("/register", loginLimiter, register);   // apply rate limit on regis
 router.post("/login", loginLimiter, login);         // apply rate limit on login route
 router.post("/logout", logout);
 router.get("/me", currentUser);
+
+router.post("/reset-password", passwordResetLimiter, resetPassword); // apply rate limit on password reset route
 
 export default router;
