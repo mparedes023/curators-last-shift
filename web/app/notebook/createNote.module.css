@@ -1,17 +1,34 @@
+/* matches the oher pages dark brow */
+.backgroundNotebook{
+    background-color: #352318;
+    width:100vw;
+    height:100vh;
+    background-image:
+        repeating-linear-gradient(
+            8deg,
+            transparent 0px,
+            rgba(255, 255, 255, 0.015) 2px,
+            transparent 4px,
+            transparent 9px
+        ),
+        radial-gradient(ellipse at 50% 40%, #3e2412, #352318 75%);
+}
+
 /* notebook container */
 .notebookPage {
     min-height: 65vh;
+    width: min(90vw, 1100px);
+    margin: 30px auto;
+    box-sizing: border-box;
     background-color: #FEFFF4;
     color: #000000;
-    border: 4px black solid;
+    border: 4px solid black;
     box-shadow: 0 4px 80px rgba(0, 0, 0, 0.219);
-    display:flex;
-    flex-direction:row;
-    width:65vw;
-  border-radius:30px;
-  display:flex;
-  flex-direction:row;
-  justify-content:space-between;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    overflow: hidden;
 }
 .pageLine {
   width: 2px;
@@ -48,6 +65,11 @@
     display:flex;
     flex-direction:column;
         box-shadow: inset -14px 0 22px -12px rgba(60, 45, 30, 0.2);
+}
+.leftPage,
+.rightPage {
+    flex: 1;
+    min-width: 0;
 }
 .museumLogo{
         position: absolute;
@@ -226,9 +248,11 @@ cursor:pointer;
     font-weight:900;
     margin-top:10px;
     font-family: var(--font-caveat), cursive;
-    font-size: 40px;
-    width: 100%;
     margin-left:30px;
+    box-sizing: border-box;
+    width: calc(100% - 30px);
+    margin-left: 20px;
+    font-size: clamp(26px, 3vw, 40px);
 }
 
 .titleInput:focus {
@@ -249,14 +273,16 @@ cursor:pointer;
 
 }
 .locationOptions label{
-    margin-left:60px;
+    margin-left:30px;
     margin-top:10px;
-    font-size:35px;
+    font-size: clamp(22px, 2.5vw, 35px);
 }
 .textSpace{
     display:flex;
     flex-direction: column;
-    margin-left:20px;
+    margin: 0 15px;
+    flex: 1;
+    min-height: 0;
 }
 .entryTitle{
     font-family: var(--font-caveat), cursive;
@@ -266,7 +292,13 @@ cursor:pointer;
     font-size:30px;
     margin-top:30px;
 }
+.textSpace textarea {
+    min-height: 250px;
+}
 
+.title {
+    font-size: clamp(24px, 2.5vw, 30px);
+}
 .editDeleteContainer{
     display: flex;
     flex-direction:row;
@@ -287,4 +319,167 @@ cursor:pointer;
 .submitButton:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+/* tablets */
+
+@media (max-width: 900px) {
+
+    .notebookPage {
+        width: 94vw;
+        min-height: 60vh;
+    }
+
+    .titleLocationContainer {
+        margin-left: 15px;
+        margin-top: 10px;
+    }
+
+
+    .titleInput {
+        margin-left: 10px;
+    }
+
+    .locationOptions label {
+        margin-left: 15px;
+
+        font-size: 25px;
+    }
+
+    .entryTitle {
+        font-size: 27px;
+    }
+
+    .textSpace textarea {
+        font-size: 30px;
+        line-height: 38px;
+
+
+        background-size: 100% 38px;
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 37px,
+            rgba(35, 16, 177, 0.2) 37px,
+            rgba(35, 16, 177, 0.2) 38px
+        );
+
+    }
+
+    .museumLogo {
+        width: 30%;
+
+        max-width: 130px;
+    }
+}
+
+/* mobile screnns*/
+@media (max-width: 600px) {
+    .notebookPage {
+        width: 94vw;
+        min-height: auto;
+        margin: 20px auto;
+        flex-direction: column;
+        border-width: 3px;
+        border-radius: 20px;
+    }
+
+    .leftPage,
+    .rightPage {
+        width: 100%;
+        flex: none;
+        min-height: 350px;
+    }
+
+    .leftPage {
+        border-radius: 15px 15px 0 0;
+    }
+
+    .rightPage {
+        border-radius: 0 0 15px 15px;
+        min-height: 450px;
+    }
+
+    /* change the centre line into a horizontal line if the screen gets super small */
+    .pageLine {
+        width: 100%;
+        height: 2px;
+        min-height: 2px;
+        background: linear-gradient(
+            to right,
+            #c8bfb0,
+            #9e9484 50%,
+            #c8bfb0
+        );
+    }
+
+    .titleLocationContainer {
+        margin: 20px;
+    }
+
+    .titleInput {
+        font-size: 32px;
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .title {
+        font-size: 26px;
+
+        margin-left: 5px;
+    }
+
+    .locationOptions {
+        font-size: 20px;
+    }
+
+    .locationOptions label {
+        font-size: 25px;
+
+        margin-left: 10px;
+        margin-top: 8px;
+    }
+
+    .museumLogo {
+        width: 110px;
+        bottom: 10px;
+
+        right: 10px;
+    }
+
+    .entryTitle {
+        font-size: 28px;
+        margin-top: 20px;
+    }
+
+    .textSpace {
+        margin: 0 12px;
+    }
+
+    .textSpace textarea {
+        font-size: 27px;
+        line-height: 35px;
+        min-height: 280px;
+
+        padding: 10px;
+        background-size: 100% 35px;
+        background-image: repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 34px,
+            rgba(35, 16, 177, 0.2) 34px,
+            rgba(35, 16, 177, 0.2) 35px
+        );
+    }
+
+    .submitButton {
+        align-self: center;
+        margin: 15px 0 20px;
+        font-size: 19px;
+
+    }
+
+    .error {
+        font-size: 13px;
+    }
 }
