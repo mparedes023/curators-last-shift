@@ -134,18 +134,19 @@
 /* Responsive Layout */
 @media (max-width: 900px) {
     .investigation-layout {
-        grid-template-columns: 1fr;
-        gap: 30px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
     }
 
     .investigation-sidebar {
         border-right: none;
         border-bottom: 1px solid #555;
-        padding: 0 0 30px;
+        padding: 0 0 25px;
+        min-width: 0;
     }
 
     .painting-panel {
-        padding: 0 30px 0 50px;
+        padding: 0 15px;
         min-width: 0;
     }
 }
@@ -247,18 +248,18 @@
 }
 .investigation-artwork-image {
     display: block;
-    width: fit-content;
-    height: 500px;
+    width: auto;
+    height: auto;
     max-width: 100%;
+    max-height: 500px;
     object-fit: contain;
     box-sizing: border-box;
-    border:25px solid #4f2400;
+    border: 25px solid #4f2400;
     box-shadow:
         inset 0 0 0 3px #b08a52,
         0 4px 10px rgba(0, 0, 0, 0.25);
 
-    background-color:#b08a52;
-
+    background-color: #b08a52;
 }
 .paintingDetails{
     text-align:center;
@@ -268,9 +269,9 @@
 
 .painting-content p {
     font-size: 25px;
-    line-height: 1;
+    line-height: 1.3;
     margin-bottom: 5px;
-    
+    overflow-wrap: anywhere;
 }
 .artistName{
     font-size: 35px;
@@ -397,5 +398,146 @@
 
 .clue-popup button:hover {
     opacity: 0.85;
+}
+
+/* Mobile and Tablet Responsiveness */
+@media (max-width: 768px) {
+
+    .investigation-page {
+        padding: 20px 12px 30px;
+    }
+
+    .investigation-title {
+        font-size: 32px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .investigation-dashboard {
+        width: 100%;
+        border-width: 3px;
+        box-shadow: 6px 6px 0 #271e00ae;
+    }
+
+    .investigation-layout {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .back {
+        display: block;
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .back:hover {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    /* Current Location */
+
+    .investigation-sidebar h2 {
+        font-size: 26px;
+    }
+
+    .gallery-list {
+        margin-left: 10px;
+        gap: 5px;
+    }
+
+    .gallery-item {
+        font-size: 22px;
+    }
+
+    .gallery-marker {
+        font-size: 26px;
+    }
+
+    /* Investigation Actions */
+
+    .investigation-sidebar .investigation-panel + .investigation-panel {
+        margin-top: 20px;
+        padding-top: 15px;
+    }
+
+    .investigation-actions {
+        margin-left: 0;
+        gap: 5px;
+    }
+
+    .investigation-action-button {
+        width: 100%;
+        font-size: 21px;
+        padding: 8px;
+    }
+
+    /* Artwork Display */
+
+    .painting-panel {
+        padding: 45px 0 0;
+        background-size: 95px auto;
+        background-position: top right;
+    }
+
+    .painting-panel h2 {
+        font-size: 27px;
+        line-height: 1.2;
+        margin-bottom: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .artworkContainer {
+        width: 100%;
+    }
+
+    .investigation-artwork-image {
+        max-width: 100%;
+        max-height: 350px;
+        border-width: 12px;
+    }
+
+    .paintingDetails {
+        margin-top: 15px;
+    }
+
+    .painting-content p {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    /* Footer Navigation */
+
+    .investigation-footer {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+        border-top: 1px solid #555;
+    }
+
+    .investigation-navigation {
+        width: 100%;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .investigation-footer a {
+        font-size: 19px;
+        text-align: center;
+    }
+
+    /* Clue Popup */
+
+    .clue-popup {
+        padding: 20px;
+    }
+
+    .clue-popup h2 {
+        font-size: 24px;
+    }
+
+    .clue-popup p {
+        font-size: 16px;
+    }
 }
 
