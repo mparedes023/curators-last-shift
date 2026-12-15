@@ -37,12 +37,14 @@ body {
 }
 
 .employeeBadgeContainer {
+
     display: grid;
-    grid-template-columns: repeat(6, auto);
-    gap: 50px;
+    grid-template-columns: repeat(6,minmax(0,250px));
+    gap: 35px;
     justify-content: center;
     align-items: center;
-
+    width: 100%;
+    max-width: 1700px;
 }
 
 
@@ -214,11 +216,11 @@ body {
   margin-top: 45px;
   padding: 14px 42px;
   font-family: 'Courier New', monospace;
-
+  grid-column: 1 / -1;
+  justify-self: center;
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 3px;
-
 
   color: #ffffff;
   background-color: #b91c1c;
@@ -405,12 +407,167 @@ body {
   .caseHeader,
   .caseFooter {
     font-size: 9px;
-    
+
     flex-wrap: wrap; }
 
   .endingStory {
     font-size: 14px;
 
     text-align: left;
+  }
+}
+@media (max-width: 500px) {
+
+  .backgroundPage {
+    padding: 35px 15px;
+  }
+
+  .employeeBadgeContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+    width: 100%;
+  }
+
+  .employeeBadge {
+    width: 100%;
+    max-width: 175px;
+
+    height: 280px;
+    min-width: 0;
+  }
+
+  .badgeImage {
+    width: min(110px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+   }
+
+  .name {
+    font-size: clamp(11px, 3.5vw, 14px);
+    overflow-wrap: anywhere;
+  }
+
+  .employeeID {
+    font-size: 11px;
+  }
+
+  .jobTitle {
+    height: auto;
+        
+    min-height: 35px;
+    padding: 4px;
+        
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .department,
+  .exp {
+    font-size: 8px;
+  }
+
+  .barcode {
+    width: 45px;
+    flex-shrink: 0;
+  }
+
+  .badgeFooter {
+    padding: 8px 5px;
+  }
+
+  .finalAccusationButton {
+    grid-column: 1 / -1;
+    justify-self: center;
+        
+    margin-top: 15px;
+    padding: 13px 30px;
+    font-size: 1rem;
+  }
+  
+}
+/* ipadhorizontall and smaller laptops */
+@media (max-width: 1100px) {
+
+
+  .employeeBadgeContainer {
+
+    grid-template-columns: repeat(3, 250px);
+    gap: 30px;
+  }
+}
+
+/* ipad sizec and tablets */
+@media (max-width: 850px) {
+  .employeeBadgeContainer {
+
+    grid-template-columns: repeat(2, minmax(0, 250px));
+    gap: 30px 20px;
+  }
+
+  .employeeBadge {
+    width: 230px;
+    height: 320px;
+  }
+
+  .badgeImage {
+    width: 135px;
+    height: 135px;
+  }
+
+
+}
+
+/* mobile phones */
+@media (max-width: 500px) {
+
+  .backgroundPage {
+    padding: 35px 15px;
+  }
+
+  .employeeBadgeContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+
+  }
+
+  .employeeBadge {
+    width: 100%;
+    
+    max-width: 175px;
+    min-width: 0;
+    height: 280px;
+  }
+
+  .badgeImage {
+    width: min(110px, 100%);
+    height: auto;
+    
+    aspect-ratio: 1;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+
+  .jobTitle {
+    font-size: 9px;
+  }
+
+  .department,
+  .exp {
+    font-size: 8px;
+  }
+
+  .barcode {
+    width: 45px;
+  }
+
+  .finalAccusationButton {
+
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    margin-top: 15px;
+
   }
 }
