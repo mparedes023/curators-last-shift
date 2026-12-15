@@ -28,8 +28,10 @@ export default function CharactersCard() {
 
 
     return (
+        <div className={styles.characterPageBackground}>
+        
         <div className={styles.characterPage}>
-            <h1>Character Profiles</h1>
+            <div className={styles.characterTitle}>Character Profiles</div>
 
             <div className={styles.characterCard}>
                 <div className={styles.profileSide}>
@@ -111,6 +113,7 @@ export default function CharactersCard() {
 
             </div>
 
+        </div>
         </div>
     );
 }

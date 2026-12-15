@@ -198,7 +198,7 @@ function NotebookContent() {
         }
     };
     return (
-
+<div className={styles.backgroundNotebook}>
         <div className={styles.notebookPage}>
             <div className={styles.notebookLeftContainer}>
             <div className={styles.notebookRightContainer}>
@@ -363,8 +363,10 @@ function NotebookContent() {
             )}
             
         </div>
+        </div>
     );
 }
+
 export default function NotebookPage() {
     return (
         <Suspense fallback={<p>Loading notebook...</p>}>

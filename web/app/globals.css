@@ -1039,3 +1039,172 @@ a {
 .header-recovery-link:hover {
     color: #ffffff;
 }
+
+
+
+/* header responsiveness */
+
+/* tablets screens*/
+@media (max-width: 960px) {
+    .header-info {
+
+        gap: 12px;
+        padding:12px 16px;
+    }
+
+    .header-case,
+    .header-status,
+    .header-auth {
+
+        font-size: 0.85rem;
+    }
+
+    .navigation {
+
+        justify-content:center;
+        align-items: stretch;
+        padding:10px 12px 0;
+        gap: 5px;
+    }
+
+    .navigation a {
+        min-width: 0;
+        flex:1 1 auto;
+        padding: 9px 12px 7px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .navigation a:nth-last-child(1) {
+        margin-left: 0;
+    }
+
+    .navigation a[href="/accusation"] {
+        margin-right: 0;
+    }
+}
+
+/* mobile */
+@media (max-width: 600px) {
+    .header {
+        position: relative;
+    }
+
+    .navigation {
+        display:grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap:5px;
+        padding: 10px;
+        align-items: stretch;
+    }
+
+    .navigation a {
+        min-width: 0;
+        width: 100%;
+        padding:10px 5px;
+        font-size: 0.7rem;
+        letter-spacing: 0.03em;
+        border-radius: 5px;
+        border:1px solid #a78b5c;
+        text-align: center;
+    }
+
+    .navigation a:nth-last-child(1) {
+
+        margin-left:0;
+    }
+
+    .navigation a[href="/accusation"] {
+        margin-right:0;
+        transform:none;
+    }
+
+    .navigation a[href="/accusation"]::after {
+        inset: 4px;
+    }
+
+
+
+    .navigation a[href="/accusation"]:hover {
+        transform: none;
+    }
+
+
+    .header-info {
+        gap: 10px;
+        padding: 14px 12px;
+        text-align: center;
+
+        display:flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .header-case,
+    .header-status {
+        font-size: 0.85rem;
+
+    }
+
+    .header-auth {
+        display: flex;
+
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+
+
+        font-size: 0.8rem;
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .header-auth p {
+        width: 100%;
+        text-align: center;
+    }
+
+    .header-recovery-link {
+        font-size: 0.8rem;
+    }
+
+    .logout-button {
+        padding: 7px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+/* small mobile phones */
+@media (max-width: 380px) {
+    .navigation {
+        gap: 4px;
+
+        padding: 8px;
+    }
+
+
+    .navigation a {
+        font-size: 0.65rem;
+
+        padding: 9px 3px;
+    }
+
+    .header-info {
+        padding:12px 8px;
+    }
+
+    .header-case,
+    .header-status {
+        font-size: 0.75rem;
+    }
+
+    .header-auth {
+        gap: 8px;
+        font-size:0.75rem;
+
+
+    }
+    
+}

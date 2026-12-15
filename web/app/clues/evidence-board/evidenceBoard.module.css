@@ -1,3 +1,20 @@
+.backgroundPage{
+    background-color: #302219;
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            rgba(223, 186, 152, 0.2),
+            transparent 75%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08) 0px,
+            transparent 5px,
+            transparent 9px
+        );
+    width: 100%;
+    max-width: 100vw;
+}
 /* Clues Page */
 .clues-page {
     width: 100%;
@@ -16,24 +33,93 @@
     font-family: var(--font-caveat), cursive;
     font-size: 40px;
     color: var(--clr-primary);
+
     margin-bottom: 12px;
     text-align: left;
 }
+.boardHeading {
+    text-align: center;
+    margin: 25px auto 35px;
+    padding: 15px 20px;
+    position: relative;
+}
 
+.boardHeading span {
+    font-family: 'IBM Plex Mono';
+    font-size: 11px;
+    letter-spacing: 5px;
+
+    color: #806747;
+    font-weight: bold;
+
+}
+
+.clues-page .boardHeading h1 {
+    font-family: var(--font-winston);
+
+    font-size: clamp(38px, 5vw, 65px);
+
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: #c86f216e;
+
+    text-align:center;
+    text-transform: uppercase;
+
+    margin: 8px 0;
+    text-shadow: 2px 3px 0 rgba(139, 112, 77, 0.2);
+}
+
+.boardHeading p {
+    font-family:'Courier New', Courier, monospace;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+    color: #806747;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+
+    .boardHeading {
+
+        margin: 15px auto 25px;
+        padding: 10px;
+    }
+
+    .boardHeading span {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .clues-page .boardHeading h1 {
+        font-size: clamp(30px, 9vw, 42px);
+    }
+
+    .boardHeading p {
+        font-size: 8px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+}
 /* Evidence Board */
 .evidence-board {
-    overflow:hidden;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
     width: 100%;
     min-height: 1200px;
     padding: 10px;
-    background-color: #D9B08C;
+
+    background-color: #906d53;
     border: 25px solid rgb(52, 29, 1);
 
     box-shadow:
         inset 0 0 0 3px #F3C477,
         inset 0 0 18px 5px #75462E,
         0 4px 10px rgba(0, 0, 0, 0.2);
-    background-color: #906d53;
 }
 
 .clue-card:hover {
@@ -706,5 +792,254 @@ font-weight:bold;
     .gallery-string-two,
     .gallery-string-three {
         display: none;
+    }
+}
+
+/* tablets screens */
+@media (max-width: 1000px) {
+    .victim-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        justify-items: center;
+
+        gap: 30px;
+        width: 100%;
+        max-width: 750px;
+        height: auto;
+        margin: 30px auto 50px;
+    }
+
+    .timeline-note,
+    .cause-note,
+    .weapon-card,
+    .victim-section .victim-card {
+        position: relative;
+        inset: auto;
+
+        width: 100%;
+        max-width: 300px;
+        min-height: 0;
+        box-sizing: border-box;
+        transform: rotate(-2deg);
+    }
+
+    .victim-section .victim-card {
+
+        padding: 10px 10px 15px;
+    }
+
+    .victim-section .victim-card img {
+        height: 220px;
+    }
+
+    .weapon-card {
+        transform: rotate(2deg);
+    }
+
+    .weapon-card img {
+        width: 100%;
+        height: auto;
+    }
+
+    .blue-string-left,
+    .blue-string-right,
+    .blue-string-weapon {
+
+        display: none;
+    }
+}
+
+
+/* tablets */
+@media (max-width: 1000px) {
+    .gallery-section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-items: center;
+        align-items: start;
+        gap: 35px 20px;
+
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        padding: 35px 15px;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+
+    .gallery-section .gallery-title {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    .gallery-section .sticky-note,
+    .gallery-section .suspect-card {
+        position: relative;
+        inset: auto;
+        margin: 0;
+    }
+
+    .gallery-section .sticky-note {
+        width: 100%;
+        min-width: 0;
+        max-width: 280px;
+        min-height: 220px;
+        box-sizing: border-box;
+    }
+
+    .gallery-section .suspect-card {
+        width: 100%;
+        max-width: 200px;
+        box-sizing: border-box;
+    }
+
+    .gallery-section .character-card img {
+
+        height: 180px;
+    }
+
+    .gallery-section .clue-position-0,
+    .gallery-section .clue-position-1,
+    .gallery-section .clue-position-2,
+    .gallery-section .suspect-position-0,
+    .gallery-section .suspect-position-1,
+    .gallery-section .suspect-position-2 {
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+    }
+
+    .gallery-string-one,
+    .gallery-string-two,
+    .gallery-string-three {
+        display: none;
+    }
+}
+
+
+/* mobile phones */
+@media (max-width: 600px) {
+
+    .clues-page {
+        max-width: 100%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .clues-page h1 {
+        font-size: 32px;
+    }
+
+    .evidence-board {
+        padding: 12px;
+        border-width: 8px;
+        min-height: 0;
+    }
+
+    /* victim evidence */
+    .victim-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        margin: 20px auto 40px;
+    }
+
+    .timeline-note,
+    .cause-note,
+    .weapon-card,
+    .victim-section .victim-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .victim-section .victim-card img {
+        height: 220px;
+    }
+
+    .weapon-card img {
+        width: 100%;
+        height: auto;
+    }
+
+    .timeline-note p,
+    .cause-note p {
+        font-size: 19px;
+    }
+
+    /* gallery evidence */
+    .gallery-board {
+        gap: 35px;
+    }
+
+    .gallery-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        padding: 25px 5px;
+    }
+
+    .gallery-section .gallery-title {
+        grid-column: 1;
+        width: fit-content;
+        max-width: 100%;
+        font-size: 18px;
+
+        padding: 12px 18px;
+    }
+
+    .gallery-section .sticky-note {
+        width: 100%;
+
+        max-width: 280px;
+        min-height: 200px;
+    }
+
+    .gallery-section .suspect-card {
+        width: 100%;
+        max-width: 190px;
+    }
+
+    .gallery-section .character-card img {
+        height: 180px;
+    }
+
+    .gallery-section .sticky-note p {
+        font-size: 21px;
+    }
+
+    .gallery-section .sticky-note h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .loose-evidence {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        justify-items: center;
+
+        margin: 30px auto;
+    }
+
+    .loose-evidence img {
+        position: relative;
+        
+        inset: auto;
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 600px) {
+    .loose-evidence {
+        grid-template-columns: 1fr;
     }
 }

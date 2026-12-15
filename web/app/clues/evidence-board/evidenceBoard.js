@@ -44,8 +44,13 @@ export default async function EvidenceBoard() {
     }
 
     return (
+    <div className={styles.backgroundPage}>
         <div className={styles["clues-page"]}>
-            <h1>Investigation Board</h1>
+            <div className={styles.boardHeading}>
+                <span>CASE FILE NO. 008</span>
+                <h1>Investigation Board</h1>
+                <p>MURDER OF BASTIEN MOREAU | EVIDENCE & INVESTIGATION</p>
+            </div>
 
             <div className={styles["evidence-board"]}>
                 <div className={styles["victim-section"]}>
@@ -90,6 +95,7 @@ export default async function EvidenceBoard() {
                     <div className={styles["blue-string-weapon"]}></div>
 
                 </div>
+                <div className={styles["loose-evidence"]}>
                     <img className={styles.ferryTicket}
                         src={"/assets/clues/ferryTicket.png"}
                         alt="ferry ticket"
@@ -106,7 +112,7 @@ export default async function EvidenceBoard() {
                         src={"/assets/clues/shippingTracker.png"}
                         alt="shipping tracker number"             
                     ></img>
-
+                </div>
                 <div className={styles["gallery-board"]}>
                     {galleries.map(gallery => {
 
@@ -187,5 +193,6 @@ export default async function EvidenceBoard() {
         )
     }
         </div >
+        </div>
     );
 }

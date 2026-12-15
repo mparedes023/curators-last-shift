@@ -162,6 +162,7 @@ export default function EditNotebookPage() {
     }
 
     return (
+        <div className={styles.backgroundNotebook}>
         <div className={styles.notebookPage}>
             <div className={styles.leftPage}>
 
@@ -297,6 +298,7 @@ export default function EditNotebookPage() {
 
                 </div>
             </div>
+        </div>
         </div>
     );
 }
