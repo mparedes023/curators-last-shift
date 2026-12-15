@@ -9,6 +9,7 @@ export default function RegisterForm() {
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState("");
+    const [recoveryCode, setRecoveryCode] = useState("");
 
     const handleRegister = async (event) => {
         event.preventDefault();
@@ -42,12 +43,10 @@ export default function RegisterForm() {
                 return;
             }
 
-            // Display succes message before redirecting
-            setSuccess("Registration successful! Redirecting...");
-
-            setTimeout(() => {
-                router.push("/clues");
-            }, 1000); // Redirect after 1 second
+            // Display the recovery code before starting the investigation.
+            setSuccess("Registration successful!");
+            setRecoveryCode(data.recoveryCode);
+            form.reset(); // Reset the form fields after successful registration
 
         } catch (error) {
             setError("An error occurred during registration");
@@ -67,53 +66,84 @@ export default function RegisterForm() {
                     Welcome, Create your Detective Account
                 </h1>
 
-                <form id="registerForm" className="register-form" onSubmit={handleRegister}>
-                    <label htmlFor="registerUsername" className="register-username-label">Detective Username</label>
+                {!success && (
+                    <form id="registerForm" className="register-form" onSubmit={handleRegister}>
+                        <label htmlFor="registerUsername" className="register-username-label">Detective Username</label>
 
-                    <input
-                        id="registerUsername"
-                        name="registerUsername"
-                        className="register-username-input"
-                        type="text"
-                        placeholder="Choose username"
-                        required
-                    />
+                        <input
+                            id="registerUsername"
+                            name="registerUsername"
+                            className="register-username-input"
+                            type="text"
+                            placeholder="Choose username"
+                            required
+                        />
 
-                    <label htmlFor="registerEmail">Email Address</label>
+                        <label htmlFor="registerEmail">Email Address</label>
 
-                    <input
-                        id="registerEmail"
-                        name="registerEmail"
-                        type="email"
-                        placeholder="Enter email address"
-                        required
-                    />
+                        <input
+                            id="registerEmail"
+                            name="registerEmail"
+                            type="email"
+                            placeholder="Enter email address"
+                            required
+                        />
 
-                    <label htmlFor="registerPassword" className="register-password-label"> Password</label>
+                        <label htmlFor="registerPassword" className="register-password-label"> Password</label>
 
-                    <input
-                        id="registerPassword"
-                        name="registerPassword"
-                        className="register-password-input"
-                        type="password"
-                        placeholder="Create password"
-                        required
-                    />
-                    
-                    {/* Password requirement hint */}
-                    <p className="auth-hint">
-                        Password must be at least 8 characters.
-                    </p>
+                        <input
+                            id="registerPassword"
+                            name="registerPassword"
+                            className="register-password-input"
+                            type="password"
+                            placeholder="Create password"
+                            required
+                        />
 
-                    <button id="registerButton" type="submit" className="register-button" disabled={loading || !!success}>
-                        {loading ? "Creating Account..." : "Create Account & Start Investigation"}
-                    </button>
+                        {/* Password requirement hint */}
+                        <p className="auth-hint">
+                            Password must be at least 8 characters.
+                        </p>
 
-                </form>
+                        <button id="registerButton" type="submit" className="register-button" disabled={loading || !!success}>
+                            {loading ? "Creating Account..." : "Create Account & Start Investigation"}
+                        </button>
+
+                    </form>
+                )}
 
                 {error && (<p className="auth-error">{error}</p>)}
 
-                {success && (<p className="auth-success">{success}</p>)}
+                {success && (
+                    <div className="recovery-code-box">
+
+                        <p className="auth-success">{success}</p>
+
+                        <h3>Your Secret Recovery Code</h3>
+
+                        <p className="recovery-code">
+                            {recoveryCode}
+                        </p>
+
+                        <p>
+                            Save this recovery code somewhere safe.
+                            You will need it if you forget your password.
+                        </p>
+
+                        <p>
+                            This code will only be displayed once.
+                        </p>
+
+                        <button
+                            type="button"
+                            className="register-button"
+                            onClick={() => router.push("/clues")}
+                        >
+                            Start Investigation
+                        </button>
+
+                    </div>
+                )}
 
                 <div className="auth-project">
                     The Curator's Last Shift
