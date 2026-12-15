@@ -115,6 +115,7 @@ export default function CreateNotebookPage() {
     }
 
     return (
+        <div className={styles.backgroundNotebook}>
         <div className={styles.notebookPage}>
             <div className={styles.leftPage}>
                 <div className={styles.titleLocationContainer}>
@@ -242,6 +243,7 @@ export default function CreateNotebookPage() {
                 </form>
             </div>
 
+        </div>
         </div>
     );
 }
