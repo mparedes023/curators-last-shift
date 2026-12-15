@@ -61,6 +61,11 @@ cpan212-project-group-8
 ```
 
 ---
+## Urls
+Live web: https://curatorslastshift.vercel.app/
+render api: https://murder-mystery-api-olwx.onrender.com
+
+---
 ## How to run the Frontend
 1. Make sure Node.js 24 is installed
 2. cd api (Navigate to the api folder in terminal)
@@ -94,7 +99,8 @@ cpan212-project-group-8
 | PORT | 3000 | Port the next.js runs on |
 | PORT | 4000 | Port the API runs on |
 | MONGODB_URI | MongoDB Atlas connection string | String used by Mongoose to connect to the MongoDB Atlas database |
-| SESSION_SECRET |  | Secret used to sign and verify session cookies |
+| SESSION_SECRET | Required | Secret used to sign and verify session cookies |
+| render_URL | Required | URl for /api to reach deployed API |
 
 ---
 ## AI Use
