@@ -1,0 +1,200 @@
+.aboutPage {
+    padding: 50px 20px 30px;
+    color: #3e2b1c;
+    font-family: 'Courier Prime', 'Courier New', monospace;
+}
+
+.aboutPage .aboutContent {
+    padding: 40px 30px 30px;
+}
+
+/* Replace the homepage confidential stamp */
+.aboutContent::after {
+    display: none;
+}
+
+.stamp {
+    width: fit-content;
+    margin-left: auto;
+    padding: 5px 12px;
+    border: 2px solid #8b1e1e;
+    color: #8b1e1e;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    transform: rotate(5deg);
+}
+
+.title {
+    margin: 20px 0 10px;
+    text-align: center;
+    font-family: var(--font-caveat), cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: #1f1610;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7a1818;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+}
+
+.introduction {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #b59b6d;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Creator profile cards */
+
+.creatorGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.creatorCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px;
+    background-color: #f4e8ce;
+    border: 1px solid #b59b6d;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #d7c8ab;
+    border: 2px solid #8a724a;
+    color: #3e2b1c;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.profileLabel {
+    color: #8b1e1e;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+.creatorCard h2 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    color: #1f1610;
+}
+
+.role {
+    color: #7a1818;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.description {
+    width: 100%;
+    padding-top: 15px;
+    border-top: 1px dashed #b59b6d;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.githubLink {
+    margin-top: auto;
+    color: #7a1818;
+    font-size: 0.85rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.githubLink:hover {
+    text-decoration: underline;
+}
+
+/* Project information */
+
+.projectInfo {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #b59b6d;
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.projectInfo h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.backLink {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+    padding: 10px 20px;
+    border: 1px solid #7a1818;
+    border-radius: 3px;
+    color: #7a1818;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.backLink:hover {
+    background-color: #7a1818;
+    color: #f7f1e3;
+}
+
+.aboutFooter {
+    gap: 15px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+    .creatorGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .creatorCard {
+        padding: 25px;
+    }
+
+    .aboutPage .aboutContent {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 390px) {
+    .aboutPage {
+        padding: 40px 12px 20px;
+    }
+
+    .aboutPage .aboutContent {
+        padding: 20px 15px;
+    }
+
+    .stamp {
+        font-size: 0.65rem;
+    }
+
+    .creatorCard {
+        padding: 20px 15px;
+    }
+}

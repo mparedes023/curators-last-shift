@@ -32,16 +32,20 @@ export default function LoginForm() {
             const data = await response.json();
 
             if (!response.ok) {
-                setError(
-                    data.error?.message ??
-                    "Login failed"
-                );
+                if (response.status === 429) {
+                    setError(
+                        "Too many login attempts. Wait 15 minutes or use Forgot Password to recover your account."
+                    );
+                } else {
+                    setError(data.error?.message ?? "Login failed");
+                }
+
                 return;
             }
             setSuccess("Login successful! Redirecting...");
 
             setTimeout(() => {
-            router.push("/clues");
+                router.push("/clues");
             }, 1000); // Redirect after 1 second
 
         } catch (error) {
@@ -105,6 +109,10 @@ export default function LoginForm() {
                     </button>
 
                 </form>
+
+                <Link href="/forgot-password" className="auth-reset-link">
+                    Forgot Password?
+                </Link>
 
                 {error && (<p className="auth-error">{error}</p>)}
 

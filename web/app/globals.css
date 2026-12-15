@@ -519,6 +519,16 @@ a {
     max-width: 850px;
 }
 
+.home-about-link {
+    color: #e6d6b8;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.home-about-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
 
 /* fonts */
 @font-face {
@@ -961,4 +971,71 @@ a {
     .login-form, .register-form {
         max-width: 100%;
     }
+}
+
+/* Password recovery */
+
+.recovery-code-box {
+    background-color: #f4e8ce;
+    border: 2px dashed #7a1818;
+    color: #3e2b1c;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.recovery-code-box h3 {
+    color: #7a1818;
+    margin: 15px 0;
+}
+
+.recovery-code {
+    font-family: monospace;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #e5d5b8;
+    padding: 12px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.recovery-code-box p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.recovery-code-box button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Forgot password link */
+
+.auth-reset-link {
+    display: block;
+    text-align: center;
+    color: #7a1818;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 15px;
+}
+
+.auth-reset-link:hover {
+    color: #a52a2a;
+}
+
+/* Header recovery code link */
+
+.header-recovery-link {
+    color: #f4e8ce;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: underline;
+    text-align: center;
+}
+
+.header-recovery-link:hover {
+    color: #ffffff;
 }
