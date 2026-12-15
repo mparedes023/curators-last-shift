@@ -1025,3 +1025,17 @@ a {
 .auth-reset-link:hover {
     color: #a52a2a;
 }
+
+/* Header recovery code link */
+
+.header-recovery-link {
+    color: #f4e8ce;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: underline;
+    text-align: center;
+}
+
+.header-recovery-link:hover {
+    color: #ffffff;
+}
