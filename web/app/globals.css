@@ -1010,3 +1010,18 @@ a {
     width: 100%;
     margin-top: 15px;
 }
+
+/* Forgot password link */
+
+.auth-reset-link {
+    display: block;
+    text-align: center;
+    color: #7a1818;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 15px;
+}
+
+.auth-reset-link:hover {
+    color: #a52a2a;
+}

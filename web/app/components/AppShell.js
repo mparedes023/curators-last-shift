@@ -16,7 +16,8 @@ export default function AppShell({ children }) {
     pathname === "/" ||
     pathname === "/login" ||
     pathname === "/register" ||
-    pathname === "/about";
+    pathname === "/about" ||
+    pathname === "/forgot-password";
 
   // Check authentication before displaying actual game pages
   useEffect(() => {
