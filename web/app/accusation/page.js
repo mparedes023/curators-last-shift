@@ -4,6 +4,9 @@ import styles from './accusation.module.css';
 export default function AccusationCard() {
 
     return (
+        <div className={styles.backgroundPage}>
+
+
         <div className={styles.employeeBadgeContainer}>
             {characters.filter((character)=>character.characterID!==1).map((character) => (
                 <div
@@ -48,5 +51,6 @@ export default function AccusationCard() {
             ))}
             <button id={styles.finalAccusationButton}>ACCUSE</button>
         </div>
+                </div>
     );
 }
