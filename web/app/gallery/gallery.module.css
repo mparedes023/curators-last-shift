@@ -124,3 +124,100 @@
 
     box-shadow: 0 3px 12px rgba(50, 35, 20, 0.15);
 }
+
+
+
+/* for tablets screens */
+@media (max-width: 900px) {
+    .galleryPage {
+        padding: 30px 3%;
+    }
+
+    .pageTitle {
+        font-size:44px;
+    }
+
+    .galleryCard {
+        width:100%;
+    }
+
+    .galleryList {
+        flex:0 0 200px;
+        padding: 20px 15px;
+    }
+
+    .galleryList h2 {
+        font-size: 28px;
+    }
+
+    .galleryList p {
+        font-size:14px;
+        padding: 11px 8px;
+    }
+
+    .mapContainer {
+        padding:12px;
+    }
+
+    .mapContainer img {
+        width:90%;
+    }
+}
+
+/* for phone screens */
+@media (max-width: 600px) {
+    .galleryPage {
+        padding: 25px 12px;
+
+    }
+
+    .pageTitle {
+        font-size:36px;
+    }
+
+    .pageDescription {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .galleryCard {
+        flex-direction: column;
+
+        border-radius:8px;
+    }
+
+    .galleryList {
+        flex: none;
+
+        width: 100%;
+        padding: 20px 15px;
+
+        border-right: none;
+
+
+        border-bottom: 1px solid #C8B99E;
+    }
+
+    .galleryList h2 {
+        font-size: 27px;
+
+        margin-bottom: 15px;
+    }
+
+    .galleryList p {
+        font-size: 13px;
+
+        padding:12px;
+        margin-bottom: 8px;
+    }
+
+    .mapContainer {
+        width: 100%;
+        
+        padding: 12px;
+    }
+
+    .mapContainer img {
+        width: 100%;
+    }
+}
