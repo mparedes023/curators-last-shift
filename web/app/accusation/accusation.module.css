@@ -30,7 +30,7 @@ body {
   border: 1px solid rgba(92, 75, 52, 0.25);
   outline: 1px solid rgba(92, 75, 52, 0.12);
 
-  
+
   outline-offset: -6px;
   pointer-events: none;
   z-index: 1;
@@ -75,6 +75,17 @@ body {
     transform: translateY(-8px) rotate(-1.5deg); 
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 0 0 3px #b91c1c; 
 }
+
+
+
+.selectedBadge {
+    outline: 4px solid #a82020;
+    outline-offset: 5px;
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(168, 32, 32, 0.6);
+}
+
+
 
 /* ink stamp */
 .employeeBadge::after {
@@ -199,7 +210,7 @@ body {
     /* font-family: 'JetBrains Mono', monospace; */
 
 }
-#finalAccusationButton {
+.finalAccusationButton {
   margin-top: 45px;
   padding: 14px 42px;
   font-family: 'Courier New', monospace;
@@ -220,7 +231,7 @@ body {
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#finalAccusationButton:hover:not(:disabled) {
+.finalAccusationButton:hover:not(:disabled) {
   background-color: #dc2626;
 
   transform: translateY(-2px);
@@ -228,7 +239,7 @@ body {
   box-shadow: 0 10px 24px rgba(220, 38, 38, 0.55);
 }
 
-#finalAccusationButton:disabled {
+.finalAccusationButton:disabled {
   background-color: #27303a;
 
   border-color: #475569;
@@ -278,4 +289,128 @@ body {
     #1f1f1f 13px, #1f1f1f 14px,
     transparent 14px, transparent 17px
   );
+}
+
+
+.endingContainer {
+  
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.caseFile {
+
+  width: 100%;
+  max-width: 850px;
+  background: #e8dcc2;
+  color: #33251b;
+  border: 8px double #8b704d;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.caseHeader,
+.caseFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 25px;
+  font-family: monospace;
+
+
+  font-size: 11px;
+  letter-spacing: 1.5px;
+    
+  color: #725b40;
+}
+
+.caseDivider {
+  height: 2px;
+  background: #a58a63;
+
+  margin: 0 25px;
+}
+
+.caseContent {
+  padding: 45px 55px;
+}
+
+.caseLabel {
+  font-family: monospace;
+  font-size: 12px;
+
+  letter-spacing: 3px;
+  color: #806747;
+  text-align: center;
+}
+
+.caseContent h1 {
+  text-align: center;
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: 4px;
+  margin: 20px 0;
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+
+}
+
+.solvedTitle {
+  color: #496044;
+}
+.failedTitle {
+  color: #923f35;
+}
+
+.statusStamp {
+  width: fit-content;
+  margin: 0 auto 35px;
+  padding: 9px 20px;
+  border: 2px solid currentColor;
+  color: #931709;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+}
+
+.endingStory {
+  font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+
+  font-size: 16px;
+  line-height: 1.9;
+  text-align: justify;
+
+  white-space: pre-line;
+}
+
+.endingStory strong {
+  color: #7b382d;
+}
+
+.caseFooter {
+  border-top: 2px solid #a58a63;
+  margin: 0 25px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 600px) {
+
+  .caseContent {
+
+    padding: 30px 22px;
+  }
+
+  .caseHeader,
+  .caseFooter {
+    font-size: 9px;
+    
+    flex-wrap: wrap; }
+
+  .endingStory {
+    font-size: 14px;
+
+    text-align: left;
+  }
 }
