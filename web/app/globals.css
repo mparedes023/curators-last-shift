@@ -911,3 +911,54 @@ a {
     text-decoration: underline;
 }
 
+/* ==================== */
+/*     Mobile media     */
+/* ==================== */
+@media (max-width: 390px) {
+    .auth-card {
+        padding: 24px 16px 32px;
+    }
+
+    .home-content {
+        padding: 20px 16px 24px;
+    }
+
+    .home-topline {
+        padding: 14px 16px 10px;
+    }
+
+    .home-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .home-auth-login, .home-auth-register {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .home-auth-options {
+        gap: 12px;
+    }
+
+    .home-auth-divider {
+        display: none;
+    }
+
+    .auth-project {
+        position: static;
+        margin-top: 16px;
+        text-align: center;
+    }
+
+    .login-button, .register-button {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .login-form, .register-form {
+        max-width: 100%;
+    }
+}
