@@ -1,6 +1,8 @@
 import express from "express";
-import { register, login, logout, currentUser, resetPassword } from "../controllers/authController.js";
-import { loginLimiter, passwordResetLimiter } from "../middleware/rateLimit.js";
+import { register, login, logout, currentUser, resetPassword, createRecoveryCode } from "../controllers/authController.js";
+import { loginLimiter, passwordResetLimiter, recoveryCodeLimiter } from "../middleware/rateLimit.js";
+
+import { requireAuth } from "../middleware/requireAuth.js";
 
 const router = express.Router();
 
@@ -11,5 +13,12 @@ router.post("/logout", logout);
 router.get("/me", currentUser);
 
 router.post("/reset-password", passwordResetLimiter, resetPassword); // apply rate limit on password reset route
+
+router.post(
+    "/recovery-code",
+    requireAuth,
+    recoveryCodeLimiter,
+    createRecoveryCode
+);
 
 export default router;

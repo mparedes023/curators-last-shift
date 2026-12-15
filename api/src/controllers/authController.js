@@ -301,3 +301,65 @@ export async function resetPassword(req, res) {
         });
     }
 }
+
+export async function createRecoveryCode(req, res) {
+    try {
+        const { password } = req.body ?? {};
+
+        // Validate the current password.
+        if (
+            typeof password !== "string" ||
+            !password ||
+            Buffer.byteLength(password, "utf8") > 72
+        ) {
+            return res.status(400).json({
+                error: { message: "Current password is required" }
+            });
+        }
+
+        // Retrieve the authenticated user.
+        const user = await User.findById(req.user._id)
+            .select("+passwordHash");
+
+        if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+            return res.status(401).json({
+                error: { message: "Incorrect password" }
+            });
+        }
+
+        // Generate a new recovery code.
+        const recoveryCode = generateRecoveryCode();
+
+        const updatedUser = await User.findOneAndUpdate(
+            {
+                _id: user._id,
+                passwordHash: user.passwordHash
+            },
+            {
+                $set: {
+                    recoveryCodeHash: hashRecoveryCode(recoveryCode)
+                }
+            }
+        );
+
+        if (!updatedUser) {
+            return res.status(401).json({
+                error: { message: "Please sign in again" }
+            });
+        }
+
+        res.set("Cache-Control", "no-store");
+
+        return res.status(200).json({
+            message: "Recovery code generated successfully",
+            recoveryCode
+        });
+
+    } catch (error) {
+        console.error("Recovery code generation error:", error);
+
+        return res.status(500).json({
+            error: { message: "Unable to generate recovery code" }
+        });
+    }
+}
