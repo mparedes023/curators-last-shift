@@ -68,6 +68,16 @@ The GET /api/notebook endpoint supports searching, filtering, sorting and pagina
 An invalid sortBy value returns a 400 Bad Request response.
 
 ---
+## Database Security
+MongoDB Atlas network access is configured using 0.0.0.0/0. The risk of using 0.0.0.0/0 involves allowing the Atlas cluster to be open by any IP addresses on the internet. Making the database assesible to the internet can potentially make it highly vulenrable to automated attacks, exploitation and credential/data breach. 
+
+The database remains protected through: 
+- A dedicated deployment database user only for this app
+- Strong password authentication
+- read/write permission only
+- Secrets stored in Render environment variables instead of hardcoded credentials (ensure none are committed or shared openly)
+
+---
 ## Testing
 Use curl commands listed below to test each endpoint.
 On Windows, run these in Git Bash.
