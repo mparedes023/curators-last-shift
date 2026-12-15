@@ -15,7 +15,9 @@ export default function AppShell({ children }) {
   const isPublicPage =
     pathname === "/" ||
     pathname === "/login" ||
-    pathname === "/register";
+    pathname === "/register" ||
+    pathname === "/about" ||
+    pathname === "/forgot-password";
 
   // Check authentication before displaying actual game pages
   useEffect(() => {

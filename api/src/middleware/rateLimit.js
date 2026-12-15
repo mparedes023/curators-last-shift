@@ -13,3 +13,29 @@ export const loginLimiter = rateLimit({
     standardHeaders: "draft-8",
     legacyHeaders: false
 });
+
+// Limit password reset attempts.
+export const passwordResetLimiter = rateLimit({
+    windowMs: FIFTEEN_MINUTES,
+    limit: 5,
+    message: {
+        error: {
+            message: "Too many password reset attempts. Try again in 15 minutes."
+        }
+    },
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});
+
+// Limit recovery code generation attempts.
+export const recoveryCodeLimiter = rateLimit({
+    windowMs: FIFTEEN_MINUTES,
+    limit: 5,
+    message: {
+        error: {
+            message: "Too many attempts. Try again in 15 minutes."
+        }
+    },
+    standardHeaders: "draft-8",
+    legacyHeaders: false
+});

@@ -8,7 +8,7 @@ const userSchema = new mongoose.Schema(
             required: true,
             unique: true,
             trim: true
-       },
+        },
 
         email: {
             type: String,
@@ -22,6 +22,16 @@ const userSchema = new mongoose.Schema(
             type: String,
             required: true,
             select: false
+        },
+
+        recoveryCodeHash: {
+            type: String,
+            select: false
+        },
+
+        sessionVersion: {
+            type: Number,
+            default: 0
         }
     },
     {
@@ -36,6 +46,8 @@ userSchema.set("toJSON", {
         delete returnedObject._id;
         delete returnedObject.__v;
         delete returnedObject.passwordHash;
+        delete returnedObject.recoveryCodeHash;
+        delete returnedObject.sessionVersion;
     }
 });
 

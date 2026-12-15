@@ -12,8 +12,10 @@ export async function requireAuth(req, res, next) {
         const user = await User.findById(req.session.userId);
 
         // Reject invalid or expired user sessions.
-        if (!user) {
-            return res.status(401).json({error: { message: "Unauthorized" }});
+        if (!user || (req.session.sessionVersion ?? 0) !== user.sessionVersion) {
+            return res.status(401).json({
+                error: { message: "Unauthorized" }
+            });
         }
 
         // Make the authenticated user available to subsequent route handlers.

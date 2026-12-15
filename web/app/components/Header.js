@@ -19,8 +19,8 @@ export default function Header() {
     const checkAuth = async () => {
       try {
         const response = await fetch("/api/auth/me", {
-          method: "GET", 
-          credentials: "include", 
+          method: "GET",
+          credentials: "include",
           cache: "no-store"
         });
 
@@ -39,7 +39,7 @@ export default function Header() {
     };
     checkAuth();
   }, []);
-  
+
   // Log out the current user.
   const handleLogout = async () => {
     setLogoutError("");
@@ -47,7 +47,7 @@ export default function Header() {
 
     try {
       const response = await fetch("/api/auth/logout", {
-        method: "POST", 
+        method: "POST",
         credentials: "include"
       });
 
@@ -55,7 +55,7 @@ export default function Header() {
         setLogoutError("Logout failed. Please try again.");
         return;
       }
-      
+
       setUser(null);
       router.replace("/login");
       router.refresh();
@@ -65,7 +65,7 @@ export default function Header() {
       setLogoutLoading(false);
     }
   };
-    
+
   return (
     <header className="header">
       {/*<h1> <span>Murder Mystery Investigation</span> </h1>*/}
@@ -81,33 +81,41 @@ export default function Header() {
           <p>Case Status: {caseStatus}</p>
         </div>
 
-    <div className="header-auth">
-        {authLoading ? (<p>Checking login status...</p>) : user ? (
-        <>
-        <p>Detective {user.username}</p>
-          <button 
-          type="button" 
-          onClick={handleLogout} 
-          className="logout-button"
-          disabled={logoutLoading}>
-          {logoutLoading ? "Logging out..." : "Logout"}
-        </button>
-            </>
-           ) : (
+        <div className="header-auth">
+          {authLoading ? (<p>Checking login status...</p>) : user ? (
             <>
-            <p>Not signed in</p>
-          
-            <Link href="/login">Login</Link>
+              <p>Detective {user.username}</p>
 
-            <Link href="/register">Register</Link>
-          </>
-        )}
+              <Link
+                href="/recovery-code"
+                className="header-recovery-link"
+              >
+                Recovery Code
+              </Link>
+              
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="logout-button"
+                disabled={logoutLoading}>
+                {logoutLoading ? "Logging out..." : "Logout"}
+              </button>
+            </>
+          ) : (
+            <>
+              <p>Not signed in</p>
 
-        {logoutError && (
-          <p className="auth-error">{logoutError}</p>
-        )}
+              <Link href="/login">Login</Link>
 
-      </div>
+              <Link href="/register">Register</Link>
+            </>
+          )}
+
+          {logoutError && (
+            <p className="auth-error">{logoutError}</p>
+          )}
+
+        </div>
       </div>
 
 
