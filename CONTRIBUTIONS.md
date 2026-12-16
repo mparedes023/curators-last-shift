@@ -160,7 +160,15 @@ Merged pull request #62
 ---
 ## M6
 ### Melissa Paredes ( @mparedes023 )
-- 
+- Item 7: Contributed to the M6 presentation video and explained my individual project contributions.
+-Item 6: Updated the README.md with the presentation video.
+- Item 8: Added my contributions to CONTRIBUTIONS.md
+- Item 9: Showed the main flow of the app in the presentation video.
+- Item 10: Presented my individual walkthrough of accusation page logic and styling, explaining the accusation card code.
+- Item 11: Developed and styled the investigation notebook, character profile cards and interactive accusation card. Made the notebook, character profile cards, investigation dashboard, accusation page, and documents page responsive across different screen sizes.
+
+Pull Request: #71, comm#75, #79
+Merged Pull Requests: #78, #73
 
 ### Eton Miller ( @codenoob1738 )
 - Item 4: Completed 36 successful production API tests using Bruno, including authentication, notebook CRUD operations, ownership restrictions, searching, filtering, sorting, pagination, artwork integration and password recovery. Assisted with troubleshooting frontend and backend deployment integration.
