@@ -255,3 +255,6 @@ Thank you to Ladadori on itch.io for the character images. Here is the link: htt
 | Eton Miller | [Watch Eton's Video](https://youtu.be/AaEaYFGnx9Y) |
 | Stanley Nguyen | [Watch Stanley's Video](https://youtu.be/_XVgrGCgzz4) |
 | Melissa Paredes | [Watch Melissa's Video](https://youtu.be/-mkyphbw4hY) |
+
+## Final Presentation for Milestone 6
+[Watch Our Final Presentation Video] https://youtu.be/kyUuo_VqZQ0
