@@ -25,7 +25,7 @@ export default function AppShell({ children }) {
 
     setError("");
 
-    if (isPublicPage) {
+    if (isPublicPage && pathname !== "/about") {
       setAuthorizedPath(null);
       return;
     }
@@ -40,7 +40,11 @@ export default function AppShell({ children }) {
         if (!active) return;
 
         if (response.status === 401) {
-          router.replace("/login");
+          setAuthorizedPath(null);
+
+          if (!isPublicPage) {
+            router.replace("/login");
+          }
         } else if (response.ok) {
           setAuthorizedPath(pathname);
         } else {
@@ -72,11 +76,12 @@ export default function AppShell({ children }) {
 
   return (
     <>
-      {!isPublicPage && <Header />}
+      {(!isPublicPage ||
+        (pathname === "/about" && authorizedPath === pathname)) && <Header />}
 
       <main
         className={
-          isPublicPage
+          isPublicPage && pathname !== "/about"
             ? "page-container home-container"
             : "page-container"
         }
