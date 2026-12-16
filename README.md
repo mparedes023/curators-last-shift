@@ -181,7 +181,6 @@ For production, API_ORIGIN is configured in Vercel using the deployed Render API
 Database credentials and session secrets are stored in Render environment variables and are not committed to GitHub.
 
 ---
-
 ## Test Account
 
 The following account can be used to test the deployed application.
