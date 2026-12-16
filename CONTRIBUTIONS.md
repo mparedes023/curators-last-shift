@@ -159,3 +159,19 @@ Merged pull request #62
 
 ---
 ## M6
+### Melissa Paredes ( @mparedes023 )
+- 
+
+### Eton Miller ( @codenoob1738 )
+- 
+
+### Stanley Nguyen ( @stanng66 )
+- Item 1: Deploy the express api as a Render free web service. Ensure environment variables are set and session cookies are secured.
+- Item 2: Provide network access from Atlas database to allow Render service
+- Item 3: Deploy Next.js on vercel with api environment variables configured to Render URL
+- Item 6: Add the live web url and environment variables
+- Item 8: Add my M6 contributions to CONTRIBUTION.md
+- Item 10: Record my individual walkthrough video
+
+Pull request #72, #74  
+Merged pull request #71, #75, #76
