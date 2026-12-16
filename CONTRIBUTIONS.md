@@ -159,3 +159,27 @@ Merged pull request #62
 
 ---
 ## M6
+### Melissa Paredes ( @mparedes023 )
+- 
+
+### Eton Miller ( @codenoob1738 )
+- Item 4: Completed 36 successful production API tests using Bruno, including authentication, notebook CRUD operations, ownership restrictions, searching, filtering, sorting, pagination, artwork integration and password recovery. Assisted with troubleshooting frontend and backend deployment integration.
+- Item 6: Updated the root README.md with application screenshots, group contributions, technology stack, project structure, local setup instructions, environment variables, additional features, API testing results and known limitations.
+- Item 8: Documented my M6 contributions in CONTRIBUTIONS.md.
+- Item 9: Prepared an explanation of the artwork loading issue and local image fallback solution. Proposed collaborative investigations as a future improvement.
+- Item 10: Prepared an individual code walkthrough of the password reset controller, explaining input validation, recovery code verification, password hashing, database updates, session invalidation and error handling.
+- Item 11: Implemented a secure password recovery system with unique recovery codes, hashing, password reset, session invalidation and rate limiting. Created the Forgot Password, Recovery Code and About Creators pages, updated application navigation, fixed the About Creators page header.
+
+Pull Request #73, #76, #77
+Merged pull request #72, #74
+
+### Stanley Nguyen ( @stanng66 )
+- Item 1: Deploy the express api as a Render free web service. Ensure environment variables are set and session cookies are secured.
+- Item 2: Provide network access from Atlas database to allow Render service
+- Item 3: Deploy Next.js on vercel with api environment variables configured to Render URL
+- Item 6: Add the live web url and environment variables
+- Item 8: Add my M6 contributions to CONTRIBUTION.md
+- Item 10: Record my individual walkthrough video
+
+Pull request #72, #74  
+Merged pull request #71, #75, #76
