@@ -3,7 +3,7 @@ import {createNotebookEntry, getNotebookEntries, getNotebookEntryById, updateNot
 import { requireAuth } from "../middleware/requireAuth.js";
 const router=Router();
 
-router.get("/",getNotebookEntries);
+router.get("/", requireAuth, getNotebookEntries);
 
 router.post("/", requireAuth, createNotebookEntry);
 router.put("/:id", requireAuth, updateNotebookEntry);

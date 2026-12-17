@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
 import Notebook from "../models/Notebook.js";
-import { checkOwnership } from "../middleware/checkOwnership.js";
+import User from "../models/User.js";
 
+import { checkOwnership } from "../middleware/checkOwnership.js";
 const SORT_FIELDS = ["createdAt", "updatedAt", "title"];
 const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
@@ -43,6 +44,7 @@ function handleNotebookError(res, error) {
                 message: "Invalid notebook entry data.",
                 details: [{
                     field: error.path,
+                    value: error.value,
                     message: error.message
                 }]
             }
@@ -111,7 +113,23 @@ export async function getNotebookEntries(req, res) {
             MAX_LIMIT
         );
 
-        const filter = {};
+        // get the shared seed account
+        const seedUser = await User.findOne({
+            email: "seed@example.com"
+        }).select("_id");
+
+        // allow users to see their own entries and the shared seed entries
+        const allowedOwners = [req.user._id];
+        console.log("logged in user:", req.user._id);
+        console.log("seed user:", seedUser?._id);
+        console.log("allowed owners:", allowedOwners);
+        if (seedUser) {
+            allowedOwners.push(seedUser._id);
+        }
+
+        const filter = {
+            createdBy: mongoose.trusted({ $in: allowedOwners })
+        };
 
         if (location && location !== "all") {
             filter.location = location;
@@ -168,8 +186,20 @@ export async function getNotebookEntryById(req, res) {
                 error: { message: "Notebook entry not found." }
             });
         }
-        const notebookEntry = await Notebook.findById(id);
+        const seedUser = await User.findOne({
+            email: "seed@example.com"
+        }).select("_id");
 
+        const allowedOwners = [req.user._id];
+
+        if (seedUser) {
+            allowedOwners.push(seedUser._id);
+        }
+
+        const notebookEntry = await Notebook.findOne({
+            _id: id,
+            createdBy: mongoose.trusted({ $in: allowedOwners })
+        });
 
 
         if (!notebookEntry) {
