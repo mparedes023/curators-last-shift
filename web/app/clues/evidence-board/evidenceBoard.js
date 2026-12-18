@@ -48,7 +48,9 @@ export default async function EvidenceBoard() {
         <div className={styles["clues-page"]}>
             <div className={styles.boardHeading}>
                 <span>CASE FILE NO. 008</span>
-                <h1>Investigation Board</h1>
+                <div className={styles.topStamp}>
+                    INVESTIGATION BOARD
+                </div>
                 <p>MURDER OF BASTIEN MOREAU | EVIDENCE & INVESTIGATION</p>
             </div>
 

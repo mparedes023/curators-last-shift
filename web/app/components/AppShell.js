@@ -69,7 +69,7 @@ export default function AppShell({ children }) {
   if (!isPublicPage && authorizedPath !== pathname) {
     return (
       <div className="auth-loading">
-        {error || "Checking authentication..."}
+        {error || "Retrieving investigation records..."}
       </div>
     );
   }

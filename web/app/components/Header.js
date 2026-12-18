@@ -73,9 +73,9 @@ export default function Header() {
       <Navigation isLoggedIn={!!user} />
 
       <div className="header-info">
-        <div className="header-case">
+        {/* <div className="header-case">
           <p>Case: The Murder of Bastien Moreau</p>
-        </div>
+        </div> */}
 
         <div className="header-status">
           <p>Case Status: {caseStatus}</p>

@@ -202,7 +202,7 @@ function NotebookContent() {
         <div className={styles.notebookPage}>
             <div className={styles.notebookLeftContainer}>
             <div className={styles.notebookRightContainer}>
-            <h1 className={styles.title}>Detective's Notebook</h1>
+            <h1 className={styles.title}>Investigation Notebook</h1>
 
             <p className={styles.description}>
                 Keep track of your investigation notes and evidence in this notebook.
@@ -338,7 +338,7 @@ function NotebookContent() {
                         <div key={entry.id} className={styles.notebookEntry}>
                             <div className={styles.titleLocationContainer}>
                                 <h2>{entry.title}</h2>
-                                <p className={styles.location}>Location: {entry.location}</p>
+                                <div className={styles.location}>Location: {entry.location}</div>
                             </div>
                             <p>{entry.content}</p>
                             {currentUser?.id === String(entry.createdBy?._id || entry.createdBy) && (

@@ -51,7 +51,7 @@ export default async function ClueDetailsPage({ params }) {
             <div className={styles["investigation-dashboard"]}>
                 <div className={styles["investigation-layout"]}>
                     <div className={styles["investigation-sidebar"]}>                        
-                        <Link className={styles.back} href="/clues"> 🡤 Investigation Dashboard</Link>                            
+                        <Link className={styles.back} href="/clues"> &larr; Investigation Dashboard</Link>                            
                         <h2>Current Location</h2>
 
                         <section className={styles["investigation-panel"]}>
@@ -88,7 +88,7 @@ export default async function ClueDetailsPage({ params }) {
                     <div className={styles["investigation-navigation"]}>
                         {clue.id > 1 && (
                             <Link href={"/clues/" + (clue.id - 1)}>
-                                🡠 Previous Clue
+                                &larr; Previous Clue
                             </Link>
                         )}
 
@@ -96,7 +96,7 @@ export default async function ClueDetailsPage({ params }) {
 
                         {clue.id < 12 && (
                             <Link href={"/clues/" + (clue.id + 1)}>
-                                Next Clue 🡢
+                                Next Clue &rarr;
                             </Link>
                         )}
                     </div>

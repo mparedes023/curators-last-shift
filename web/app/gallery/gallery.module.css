@@ -5,16 +5,13 @@
     box-sizing: border-box;
     padding: 40px 5%;
 
-    background-color: #352318;
+    background-color: #3f2514c9;
+
     background-image:
-        repeating-linear-gradient(
-            8deg,
-            transparent 0px,
-            rgba(255, 255, 255, 0.015) 2px,
-            transparent 4px,
-            transparent 9px
-        ),
-        radial-gradient(ellipse at 50% 40%, #3e2412, #352318 75%);
+        linear-gradient(to right, rgba(243, 235, 215, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 235, 215, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 35%, #3f2514, #26160b 80%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
 }
 
 .pageTitle {
@@ -24,18 +21,39 @@
     text-shadow: 2px 3px 0 rgba(139, 112, 77, 0.2);
 
     font-size: clamp(38px, 5vw, 58px);
-    color: #F3EBD7;
+    color: #d8cdaf;
     text-align: left;
 }
+.topStamp {
+    width: fit-content;
+    padding: 7px 16px;
+    border: 2px solid rgba(215, 197, 167, 0.628);
 
+    outline: 1px solid rgba(215, 197, 167, 0.25);
+    outline-offset: -4px;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: rotate(-2.5deg);
+    user-select: none;
+    font-family: var(--font-winston), serif;
+    color: rgba(255, 238, 195, 0.8);
+    font-size: 34px;
+
+    font-weight: 700;
+    margin-top:10px;
+
+    margin-bottom: 15px;
+}
 .pageDescription {
-
+margin-bottom:10px;
     text-align: left;
     line-height: 1.6;
     max-width: 650px;
     font-family: var(--font-winston), serif;
     font-size: clamp(13px, 1.5vw, 16px);
     color: #D7C5A7;
+    
 }
 
 .galleryCard {
@@ -44,8 +62,7 @@
     align-items: stretch;
     border: 3px solid #24170F;
     padding: 0;
-    background: #fff;
-
+    background-color: #fff2d321;
 
     width: 100%;
     max-width: 1350px;
@@ -54,47 +71,67 @@
 
     border-radius: 10px;
     overflow: hidden;
-
-    background-color: #F3EBD7;
+    background-image:
+        linear-gradient(to right, rgba(93, 86, 68, 0.063) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 235, 215, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 35%, #3f2514, #26160b 80%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
 .galleryList {
-    border-right: 1px solid #C8B99E;
-    padding: 20px 22px;
+    border-right: 1px solid #2d1b05b9;
+    padding: 40px 22px;
 
-    flex: 0 0 240px;
+    flex: 0 0 340px;
     box-sizing: border-box;
 
 
-    background-color: #E9DFC9;
+
+    background-color: #feffdeb8;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.galleryList h2 {
-    font-weight: 700;
-    line-height: 1;
-    margin: 0 0 25px;
-    padding-bottom: 12px;
+.stampBadge {
+    margin: 0 auto 8px;
+    padding: 15px 14px;
+    border: 2px solid rgba(145, 47, 47, 0.55);
 
-    font-family: var(--font-caveat), cursive;
-    font-size: 32px;
+    outline: 1px solid rgba(145, 47, 47, 0.3);
+    outline-offset: -5px;
+    transform: rotate(-2.5deg);
+    user-select: none;
+    border-radius: 4px;
 
-    color: #30251C;
-    border-bottom: 1px solid #B9A88B;
+    font-family: var(--font-winston), serif;
+    color: rgba(145, 47, 47, 0.8);
+    font-size: 25px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+
+
 }
+
 
 .galleryList p {
-    font-size:17px;
+    font-size:20px;
     font-weight: 500;
 
     font-family: var(--font-winston), serif;
     line-height: 1.5;
-
+text-transform:uppercase;
+font-weight:700;
     color: #403225;
     margin: 0 0 12px;
-    padding:13px 12px;
-
+    padding:10px 12px;
     background-color: #F8F2E5;
     text-align:center;
     box-shadow: 0 2px 5px rgba(50, 35, 20, 0.08);
@@ -103,26 +140,25 @@
 .mapContainer {
     flex: 1;
     min-width: 0;
-    padding: 15px;
+    padding: 10px;
 
     display: flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
 
-    background-color: #FAF5E8;
+    background-color: #feffdeb9;
+
 }
 
 .mapContainer img {
     width: 70%;
     max-width: 100%;
     height: auto;
-    border: 2px solid #C8B99E;
 
     display: block;
     object-fit: contain;
 
-    box-shadow: 0 3px 12px rgba(50, 35, 20, 0.15);
 }
 
 
@@ -221,3 +257,4 @@
         width: 100%;
     }
 }
+

@@ -1,5 +1,5 @@
 
-.caseDocumentsContainer {
+.docContainer {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -9,7 +9,8 @@
     box-sizing: border-box;
     gap: 20px;
     padding: 30px 80px;
-
+    display:flex;
+    flex-direction:column;
     background-color: #302219;
     background-image:
         radial-gradient(
@@ -25,6 +26,26 @@
         );
 }
 
+.topStamp {
+    width: fit-content;
+    margin: 0 auto 22px;
+    padding: 7px 16px;
+    border: 2px solid rgba(215, 197, 167, 0.628);
+
+    outline: 1px solid rgba(215, 197, 167, 0.25);
+    outline-offset: -4px;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transform: rotate(1.5deg);
+    user-select: none;
+    font-family: var(--font-winston), serif;
+    color: rgba(255, 238, 195, 0.8);
+    font-size: 34px;
+
+    font-weight: 700;
+    margin-top:10px;
+}
 .reportContainer {
     width: 100%;
     max-width: 900px;

@@ -31,7 +31,9 @@ export default function CharactersCard() {
         <div className={styles.characterPageBackground}>
         
         <div className={styles.characterPage}>
-            <div className={styles.characterTitle}>Character Profiles</div>
+            <div className={styles.topStamp}>
+                SUSPECT PROFILES
+            </div>
 
             <div className={styles.characterCard}>
                 <div className={styles.profileSide}>

@@ -50,10 +50,13 @@
     letter-spacing: 1px;
     margin-bottom: 10px;
     margin-top: 30px;
-    line-height: 1;
 
+    line-height: 1;
+    font-weight:bold;
     font-family: var(--font-caveat), cursive;
-    font-size: clamp(30px, 3.5vw, 50px);
+    font-family: var(--font-winston), serif;
+
+    font-size: clamp(32px, 3.7vw, 52px);
     color: #30251C;
 }
 .description {
@@ -116,13 +119,14 @@
     color: #F3EBD7;
     padding: 5px 12px;
     font-family: var(--font-winston), serif;
-    font-size: 0.75rem;
+    font-size: clamp(10px, 1vw, 16px);
     letter-spacing: 1px;
     text-transform: uppercase;
 
-    background-color: #354735;
+    background-color: #354b35;
     border: 1px solid #243B2A;
 }
+
 .notebookEntry h2 {
     font-family: var(--font-caveat), cursive;
     font-size: clamp(23px, 2.5vw, 30px);
@@ -135,11 +139,12 @@
 }
 
 .notebookEntry p {
-    line-height: 1.2;
+    line-height: 1.7;
     margin-bottom: 18px;
     letter-spacing:  0em;
-    font-family: var(--font-caveat), cursive;
-    font-size: clamp(18px, 2vw, 24px);
+    font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+
+    font-size: clamp(18px, 2vw, 20px);
     white-space: pre-line;
 }
 
@@ -159,24 +164,25 @@
     padding: 12px 20px;
     border-radius: 6px;
     text-decoration: none;
-    margin-bottom: 30px;
     align-items: center;
     height: 45px;
-    width:fit-content;
     font-family: var(--font-winston), cursive;
+    text-align:center;
+    text-transform:uppercase;
 
 }
 .clearButton{
-    background-color:#fffede;
-    color:black;
+    background-color:#362010;
+    color:rgb(254, 255, 232);
     margin-top:15px;
+    text-transform:uppercase;
 }
 .submitButton {
     margin-top: 30px;
     margin-left: auto;
     display: block;
     font-size:1.4rem;
-    padding:5px;
+    padding:5px 10px;
 }
 .submitButton:hover {
     background-color:#86ff80;
@@ -188,9 +194,9 @@
 }
 .deleteButton {
 
-    color: rgb(239, 0, 0);
+    color: rgb(98, 5, 5);
     padding: 10px 15px;
-    font-family: var(--font-caveat), cursive;
+    font-family: var(--font-winston), cursive;
     background-color:transparent;
     font-size: 20px;
     cursor:pointer;
@@ -206,7 +212,7 @@
     color: rgb(0, 47, 7);
     padding: 10px 20px;
     text-decoration: none;
-    font-family: var(--font-caveat);
+    font-family: var(--font-winston);
     font-size: 20px;
 }
 
@@ -229,7 +235,7 @@
 .locationOptions{
     font-family: var(--font-caveat), cursive;
 
-    font-size:1.5rem;
+    font-size:1.7rem;
     display:flex;
     flex-direction: column;
     margin-top:5px
@@ -238,6 +244,7 @@
 .locationOptions label{
     margin-left:10px;
     margin-top:10px;
+    margin-right:10px;
 }
 .textSpace{
     display:flex;
@@ -324,6 +331,8 @@
 .controlButton{
     font-family: var(--font-winston), cursive;
     cursor: pointer;
+    color:rgb(249, 246, 225);
+    background-color:rgb(25, 57, 18);
 }
 .searchInputGroup input {
     flex: 1;
@@ -347,6 +356,7 @@
     padding: 10px;
     font-family: var(--font-winston), serif;
     font-size: 13px;
+    width:100%;
 }
 
 .searchInputGroup input:focus,
@@ -358,7 +368,9 @@
 .searchInputGroup input::placeholder {
     color: #8B7B66;
 }
-
+.filterField label{
+    margin-right:10px;
+}
 
 /* for tablets */
 @media (max-width: 900px) {
@@ -448,13 +460,6 @@
         flex: 1 1 150px;
     }
 
-    .createButton,
-    .clearButton {
-        width: 100%;
-        box-sizing: border-box;
-        text-align: center;
-        margin-bottom: 5px;
-    }
 
     .notebookEntries {
         padding: 15px;

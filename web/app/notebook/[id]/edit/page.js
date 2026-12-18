@@ -146,7 +146,15 @@ export default function EditNotebookPage() {
     };
 
     if (authChecking) {
-        return <p>Checking authentication...</p>;
+    return (
+        <div className={styles.backgroundNotebook}>
+            <div className={styles.notebookPage}>
+                <p className={styles.authMessage}>
+                    Checking investigator credentials...
+                </p>
+            </div>
+        </div>
+    );
     }
 
     if (authError) {
@@ -154,7 +162,14 @@ export default function EditNotebookPage() {
     }
 
     if (loading) {
-        return <p>Loading notebook entry...</p>;
+        return (        
+        <div className={styles.backgroundNotebook}>
+            <div className={styles.notebookPage}>
+                <p className={styles.authMessage}>
+                    Loading Case Files...
+                </p>
+            </div>
+        </div>);
     }
 
     if (loadError) {

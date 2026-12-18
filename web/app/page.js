@@ -4,10 +4,16 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
+    
     <section className="home-container">
+
       <div className="home-topline">
         <span>CASE FILE No. 008</span>
         <span className="home-sub-text">A MURDER MYSTERY EXPERIENCE</span>
+        <Link href="/about" className="home-about-link">
+          About the Creators
+        </Link>
+
       </div>
 
       <div className="home-content">
@@ -55,9 +61,7 @@ export default function HomePage() {
       <footer className="home-footer">
         <span>Trust the evidence, not the stories.</span>
 
-        <Link href="/about" className="home-about-link">
-          About the Creators
-        </Link>
+
 
         <span>THE TRUTH IS WAITING.</span>
       </footer>

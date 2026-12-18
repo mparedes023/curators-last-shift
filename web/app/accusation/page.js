@@ -20,6 +20,11 @@ export default function AccusationCard() {
 
         {!gameOver ? (
         <>
+        <div className={styles.topStamp}>
+            CASE FILE NO. 008 • SUSPECT LINEUP
+        </div>
+
+
         <div className={styles.employeeBadgeContainer}>
             {characters.filter((character) => character.characterID !== 1).map((character)=>(
 
@@ -83,6 +88,9 @@ export default function AccusationCard() {
             >
                         ACCUSE
             </button>
+        <div className={styles.bottomStamp}>
+            CONFIDENTIAL • FINAL VERDICT
+        </div>
         </div> 
         </>) : (<div className={styles.endingContainer}>
         <div className={styles.caseFile}>

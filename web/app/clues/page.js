@@ -6,8 +6,10 @@ export default function CluesPage() {
     return (
         <Suspense fallback={
             <div className={styles["clues-page"]}>
-                <h1>Investigation Clues</h1>
-                <p>Loading clues and artwork information...</p>
+                <div className={styles["loading-panel"]}>
+                    <h1>Investigation Clues</h1>
+                    <p>Retrieving evidence and artwork records...</p>
+                </div>
             </div>
         }>
             <EvidenceBoard />

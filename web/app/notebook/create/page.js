@@ -107,7 +107,14 @@ export default function CreateNotebookPage() {
     };
 
     if (authChecking) {
-        return <p>Checking authentication...</p>;
+        return (        
+        <div className={styles.backgroundNotebook}>
+            <div className={styles.notebookPage}>
+                <p className={styles.authMessage}>
+                    Checking investigator credentials...
+                </p>
+            </div>
+        </div>);
     }
 
     if (authError) {
