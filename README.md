@@ -1,4 +1,4 @@
-# The Curator's Last Shift
+# The Curator's Last Shift ⋆✴︎˚｡⋆ᝰ.
 
 ### An Interactive Museum Murder Mystery
 
